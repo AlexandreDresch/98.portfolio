@@ -1,3 +1,5 @@
+import { Dispatch, SetStateAction } from "react";
+
 export function Win98Checkbox({
   checked,
   onChange,
@@ -5,7 +7,8 @@ export function Win98Checkbox({
   disabled,
 }: {
   checked: boolean;
-  onChange: (value: boolean) => void;
+  onChange: Dispatch<SetStateAction<boolean>>;
+
   label: string;
   disabled?: boolean;
 }) {

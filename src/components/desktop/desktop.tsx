@@ -28,6 +28,7 @@ import TaskManager from "../programs/task-manager/task-manager";
 import About from "../programs/about/about";
 import { openWindow } from "@/store/window-manager-slice";
 import { useEffect } from "react";
+import Notepad from "../programs/notepad/notepad";
 
 const Paint = dynamic(() => import("../programs/paint/paint"), {
   ssr: false,
@@ -98,6 +99,8 @@ export default function Desktop() {
             />
 
             <MyComputer renderTrigger={true} windowId={2} />
+
+            <Notepad renderTrigger={true} windowId={12} />
 
             <About />
 

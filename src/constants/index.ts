@@ -343,7 +343,7 @@ export const programs = [
     isOpen: false,
     isMaximized: false,
     isMinimized: false,
-    image: "/notepad.png",
+    image: "/icons/notepad-2.png",
   },
   {
     id: 13,
