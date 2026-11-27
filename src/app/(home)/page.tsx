@@ -1,7 +1,7 @@
 "use client";
 
 import DesktopLayout from "@/components/desktop/desktop-layout";
-import MobileLayout from "@/components/mobile/mobile-layout";
+import MobileLayout from "@/components/pocket/layout";
 import { useIsDesktop } from "@/hooks/use-is-desktop";
 import { useEffect } from "react";
 import { openWindow } from "@/store/window-manager-slice";
