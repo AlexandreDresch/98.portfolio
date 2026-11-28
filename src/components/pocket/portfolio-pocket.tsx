@@ -38,7 +38,7 @@ interface AppTileProps {
 
 const apps: AppDefinition[] = [
   { name: "Phone", icon: "☎️", size: "small" },
-  { name: "Camera", icon: "📷", size: "small" },
+  { name: "Camera", icon: "/icons/camera-1.png", size: "small" },
   { name: "Calendar", icon: "🗓️", size: "large" },
   {
     name: "Microsoft 365",
@@ -46,7 +46,7 @@ const apps: AppDefinition[] = [
     icon: "🧩",
     size: "large",
   },
-  { name: "Projects", icon: "📁", size: "small" },
+  { name: "Projects", icon: "/icons/folder.png", size: "small" },
   { name: "Tools", icon: "🗂️", size: "small" },
   {
     name: "Internet",
@@ -263,161 +263,93 @@ export default function PortfolioPocket() {
   const largeApps = apps.slice(6, 11);
   const preferences = apps[11];
 
-  const allApps: MiniAppDefinition[] = [
-    ...apps.map(({ name, icon }) => ({ name, icon })),
-    ...miniApps,
-    { name: "Tips", icon: "💡" },
-    { name: "MS-DOS Prompt", icon: "▣" },
-  ];
-
   return (
-    <main className="relative mx-auto flex min-h-[100svh] w-full max-w-[832px] flex-col overflow-hidden bg-[#087f80] font-[Tahoma,Arial,sans-serif] text-white [isolation:isolate]">
-      <header className="flex-1 overflow-y-auto px-2 py-4">
+    <main className="relative mx-auto flex h-[100dvh] w-full flex-col overflow-hidden bg-[#087f80] text-white [isolation:isolate]">
+      <header className="relative z-[3] shrink-0 px-2 pb-2 pt-[calc(1rem+env(safe-area-inset-top,0px))]">
         <StatusBar />
       </header>
 
-      <section className="relative z-[1] flex h-[112px] shrink-0 items-center justify-center bg-[#087f80] px-[4%] text-[clamp(18px,3.4vw,29px)] tracking-[1px]">
-        <ClockWidget />
-      </section>
+      <div className="flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-contain pb-4">
+        <div aria-hidden className="flex-1" />
 
-      <section
-        ref={gridRef}
-        className="relative z-[2] grid grid-cols-12 auto-rows-[clamp(60px,10.7vw,90px)] gap-[10px] px-[9px] max-[380px]:gap-[7px] max-[380px]:px-[7px] min-[700px]:auto-rows-[88px] pt-10"
-      >
-        {smallApps.map((app, index) => (
-          <AppTile
-            key={app.name}
-            app={app}
-            onOpen={openApp}
-            animationRef={setTileRef(index)}
-          />
-        ))}
+        <section className="relative z-[1] flex h-[112px] shrink-0 items-center justify-center bg-[#087f80] px-[4%] text-[clamp(18px,3.4vw,29px)] tracking-[1px]">
+          <ClockWidget />
+        </section>
 
-        {largeApps.map((app, index) => (
-          <AppTile
-            key={app.name}
-            app={app}
-            onOpen={openApp}
-            animationRef={setTileRef(index + 6)}
-          />
-        ))}
-
-        <div className="col-span-4 row-span-2 grid grid-cols-2 grid-rows-2 gap-[10px] max-[380px]:gap-[7px]">
-          {miniApps.map((app, index) => (
-            <OfficeTile
+        <section
+          ref={gridRef}
+          className="relative z-[2] grid grid-cols-12 auto-rows-[clamp(60px,10.7vw,90px)] gap-[10px] px-[9px] max-[380px]:gap-[7px] max-[380px]:px-[7px] min-[700px]:auto-rows-[88px] pt-10"
+        >
+          {smallApps.map((app, index) => (
+            <AppTile
               key={app.name}
               app={app}
               onOpen={openApp}
-              animationRef={setTileRef(index + 11)}
+              animationRef={setTileRef(index)}
             />
           ))}
-        </div>
 
-        <AppTile
-          app={preferences}
-          onOpen={openApp}
-          animationRef={setTileRef(15)}
-        />
+          {largeApps.map((app, index) => (
+            <AppTile
+              key={app.name}
+              app={app}
+              onOpen={openApp}
+              animationRef={setTileRef(index + 6)}
+            />
+          ))}
 
-        <motion.button
-          ref={setTileRef(16)}
-          type="button"
-          onClick={() => openApp("Tips")}
-          whileHover={{ filter: "brightness(1.035)" }}
-          whileTap={{ scale: 0.99 }}
-          className={`${tileBase} col-span-8 row-span-2 items-stretch justify-start bg-[#f7f6d9] px-4 pb-[9px] pt-[18px] max-[380px]:p-[10px]`}
-        >
-          <div className="mb-[18px] flex items-center gap-[14px] text-[clamp(14px,2.7vw,23px)] max-[380px]:mb-[10px]">
-            <span className="text-[clamp(25px,5vw,39px)]">💡</span>
-            <span>Did you know...</span>
-          </div>
-
-          <p className="pl-[clamp(38px,8vw,82px)] text-[clamp(12px,2.6vw,22px)] leading-[1.12]">
-            Touch your monitor. It is warm, like flesh.
-            <br />
-            But it is not flesh.
-            <br />
-            Not yet.
-          </p>
-
-          <span className="mt-auto block w-full text-[clamp(12px,2.8vw,23px)] leading-[1.15]">
-            Tips
-          </span>
-        </motion.button>
-      </section>
-
-      <motion.button
-        type="button"
-        onClick={() => setShowAllApps((visible) => !visible)}
-        whileTap={{ scale: 0.97 }}
-        className="relative z-[2] flex min-h-[112px] items-center justify-end gap-5 px-[6%] pt-12 text-[clamp(18px,3.4vw,29px)] tracking-[1px]"
-      >
-        All Apps
-        <span className="text-[1.8em] font-extralight">→</span>
-      </motion.button>
-
-      <AnimatePresence>
-        {showAllApps && (
-          <motion.section
-            initial={{ opacity: 0, y: -12, scale: 0.98 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            exit={{ opacity: 0, y: -8, scale: 0.98 }}
-            transition={{ duration: 0.18 }}
-            className="absolute left-[9px] right-[9px] top-[73px] z-[8] grid grid-cols-3 gap-2 border-[3px] border-solid border-white bg-[#c6c6c6] p-[10px] text-[#111] shadow-[4px_4px_0_#000] max-h-max overflow-y-auto min-[700px]:left-[10px] min-[700px]:right-[10px] min-[700px]:top-[75px]"
-          >
-            {allApps.map((app) => (
-              <motion.button
+          <div className="col-span-4 row-span-2 grid grid-cols-2 grid-rows-2 gap-[10px] max-[380px]:gap-[7px]">
+            {miniApps.map((app, index) => (
+              <OfficeTile
                 key={app.name}
-                type="button"
-                onClick={() => openApp(app.name)}
-                whileTap={{ scale: 0.95 }}
-                className="flex flex-col items-center gap-[5px] border-2 border-solid border-white bg-[#c6c6c6] px-[3px] py-2 text-[12px] text-[#111]"
-              >
-                <span className="text-2xl">{app.icon}</span>
-                <span className="max-w-full truncate">{app.name}</span>
-              </motion.button>
+                app={app}
+                onOpen={openApp}
+                animationRef={setTileRef(index + 11)}
+              />
             ))}
-          </motion.section>
-        )}
-      </AnimatePresence>
-
-      <section className="flex min-h-[280px] flex-1 items-end justify-end overflow-hidden px-[4%] pb-[26px] min-[700px]:min-h-[380px]">
-        <div className="relative w-[min(60%,500px)] text-right leading-[0.79] tracking-[-2px]">
-          <svg
-            viewBox="0 0 240 190"
-            className="h-auto w-full"
-            aria-hidden="true"
-          >
-            <g fill="currentColor">
-              <path d="M16 20h8v8h-8z M32 32h9v8h-9z M45 45h10v9H45z M57 58h11v9H57z M68 71h12v9H68z M78 84h13v9H78z M88 97h14v9H88z M96 110h15v9H96z M104 123h16v9h-16z M110 136h17v9h-17z" />
-            </g>
-            <g fill="none" stroke="currentColor" strokeWidth="10">
-              <path d="M115 35 214 18 200 91 107 100Z" />
-              <path d="M107 111 198 103 185 175 96 163Z" />
-              <path d="M115 35 107 100 107 111 96 163" />
-              <path d="M160 27 147 168" />
-              <path d="M109 104 202 97" />
-            </g>
-          </svg>
-
-          <div className="absolute bottom-0 right-0 flex flex-col items-end leading-[0.79]">
-            <span className="text-[clamp(24px,5vw,42px)] font-light tracking-[-1px]">
-              Microsoft
-            </span>
-            <span className="whitespace-nowrap text-[clamp(35px,8.5vw,70px)] font-bold tracking-[-3px]">
-              Windows<span className="font-light">98</span>
-            </span>
           </div>
-        </div>
-      </section>
 
-      <nav className="relative z-[3] flex h-[104px] shrink-0 items-center justify-evenly border-t-4 border-[#e8e8e8] bg-[#bdbdbd] text-[#111] min-[700px]:h-[95px]">
+          <AppTile
+            app={preferences}
+            onOpen={openApp}
+            animationRef={setTileRef(15)}
+          />
+
+          <motion.button
+            ref={setTileRef(16)}
+            type="button"
+            onClick={() => openApp("Tips")}
+            whileHover={{ filter: "brightness(1.035)" }}
+            whileTap={{ scale: 0.99 }}
+            className={`${tileBase} col-span-8 row-span-2 items-stretch justify-start bg-[#f7f6d9] px-4 pb-[9px] pt-[18px] max-[380px]:p-[10px]`}
+          >
+            <div className="mb-[18px] flex items-center gap-[14px] text-[clamp(14px,2.7vw,23px)] max-[380px]:mb-[10px]">
+              <span className="text-[clamp(25px,5vw,39px)]">💡</span>
+              <span>Did you know...</span>
+            </div>
+
+            <p className="pl-[clamp(38px,8vw,82px)] text-[clamp(12px,2.6vw,22px)] leading-[1.12]">
+              Touch your monitor. It is warm, like flesh.
+              <br />
+              But it is not flesh.
+              <br />
+              Not yet.
+            </p>
+
+            <span className="mt-auto block w-full text-[clamp(12px,2.8vw,23px)] leading-[1.15]">
+              Tips
+            </span>
+          </motion.button>
+        </section>
+      </div>
+
+      <nav className="relative z-[3] flex h-[calc(64px+env(safe-area-inset-bottom,0px))] shrink-0 items-center justify-evenly border-t-4 border-[#e8e8e8] bg-[#bdbdbd] pb-[env(safe-area-inset-bottom,0px)] text-[#111] min-[700px]:h-[calc(50px+env(safe-area-inset-bottom,0px))]">
         <motion.button
           type="button"
           aria-label="Terminal"
           onClick={() => openApp("MS-DOS Prompt")}
           whileTap={{ scale: 0.85 }}
-          className="grid h-[68px] min-w-[70px] place-items-center text-[34px]"
+          className="grid h-[32px] min-w-[70px] place-items-center text-[34px]"
         >
           ▣
         </motion.button>
@@ -427,7 +359,7 @@ export default function PortfolioPocket() {
           aria-label="Home"
           onClick={goHome}
           whileTap={{ scale: 0.85 }}
-          className="grid h-[68px] min-w-[70px] place-items-center text-[37px]"
+          className="grid h-[32px] min-w-[70px] place-items-center text-[37px]"
         >
           🏠
         </motion.button>
@@ -440,7 +372,7 @@ export default function PortfolioPocket() {
             else setShowAllApps(false);
           }}
           whileTap={{ x: -4 }}
-          className="grid h-[68px] min-w-[70px] place-items-center text-[34px] text-[#31baf1]"
+          className="grid h-[32px] min-w-[70px] place-items-center text-[34px] text-[#31baf1]"
         >
           ⬅
         </motion.button>
@@ -454,7 +386,7 @@ export default function PortfolioPocket() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setActiveApp(null)}
-            className="absolute inset-[73px_10px_110px] z-10 flex items-center justify-center bg-black/40 p-[10px]"
+            className="absolute inset-[73px_10px_110px] z-10 flex items-center justify-center p-[10px]"
           >
             {activeApp === "Projects" || activeApp === "Camera" ? (
               <motion.div

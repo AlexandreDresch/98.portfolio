@@ -128,7 +128,7 @@ export default function PocketProjectsFolder({
           type="button"
           onClick={goUp}
           disabled={!category}
-          className={`${buttonClass} flex items-center gap-1`}
+          className={`${buttonClass} flex items-center gap-1 disabled:grayscale`}
         >
           <Image
             width={16}
