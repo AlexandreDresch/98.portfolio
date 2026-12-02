@@ -10,7 +10,6 @@ interface BootTerminalProps {
 }
 
 export default function BootTerminal({ onBootComplete }: BootTerminalProps) {
-  const [messages, setMessages] = useState<string[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [showCursor, setShowCursor] = useState(true);
   const [bootMessages, setBootMessages] = useState<string[]>([]);
@@ -43,12 +42,7 @@ export default function BootTerminal({ onBootComplete }: BootTerminalProps) {
         : Math.random() * 300 + 300;
 
       const timer = setTimeout(() => {
-        setMessages((prev) => [...prev, bootMessages[currentIndex]]);
         setCurrentIndex((prev) => prev + 1);
-
-        if (terminalRef.current) {
-          terminalRef.current.scrollTop = terminalRef.current.scrollHeight;
-        }
       }, delay);
 
       return () => clearTimeout(timer);
@@ -62,6 +56,11 @@ export default function BootTerminal({ onBootComplete }: BootTerminalProps) {
   }, [currentIndex, bootMessages, onBootComplete]);
 
   useEffect(() => {
+    const el = terminalRef.current;
+    if (el) el.scrollTop = el.scrollHeight;
+  }, [currentIndex]);
+
+  useEffect(() => {
     const cursorTimer = setInterval(() => {
       setShowCursor((prev) => !prev);
     }, 500);
@@ -69,29 +68,37 @@ export default function BootTerminal({ onBootComplete }: BootTerminalProps) {
     return () => clearInterval(cursorTimer);
   }, []);
 
+  const messages = bootMessages.slice(0, currentIndex);
+  const isBooting =
+    bootMessages.length === 0 || currentIndex < bootMessages.length;
+  const progress =
+    bootMessages.length > 0 ? (currentIndex / bootMessages.length) * 100 : 0;
+
   return (
     <motion.div
-      className="bg-black text-green-500 font-mono p-4 w-full h-screen overflow-auto crt"
+      className="bg-black text-green-500 font-mono w-full h-screen flex flex-col overflow-hidden crt"
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
-      ref={terminalRef}
     >
-      <div className="flex flex-col">
-        <div className="mb-4">
-          <pre className="text-white">
-            {` 
+      <div className="shrink-0 px-4 pt-4">
+        <pre className="text-white leading-tight">
+          {`
  █████╗  █████╗ 
 ██╔══██╗██╔══██╗
 ╚██████║╚█████╔╝
  ╚═══██║██╔══██╗
  █████╔╝╚█████╔╝
  ╚════╝  ╚════╝ .portfolio
-      `}
-          </pre>
-        </div>
+`}
+        </pre>
+      </div>
 
+      <div
+        ref={terminalRef}
+        className="flex-1 min-h-0 overflow-y-auto px-4 py-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+      >
         {messages.map((message, index) => {
           const isError = message.includes("ERROR");
           const isWarning = message.includes("WARNING");
@@ -99,7 +106,7 @@ export default function BootTerminal({ onBootComplete }: BootTerminalProps) {
           return (
             <div
               key={index}
-              className={`mb-1 ${
+              className={`mb-1 break-words ${
                 isError ? "text-red-500" : isWarning ? "text-yellow-500" : ""
               }`}
             >
@@ -108,35 +115,31 @@ export default function BootTerminal({ onBootComplete }: BootTerminalProps) {
           );
         })}
 
-        {currentIndex < bootMessages.length && (
-          <div className="flex">
-            <span>C:\\&gt;</span>
-            <span
-              className={`ml-1 ${showCursor ? "opacity-100" : "opacity-0"}`}
-            >
-              _
-            </span>
-          </div>
-        )}
+        <div className="flex">
+          <span>C:\&gt;</span>
+          <span
+            className={`ml-1 ${
+              isBooting && showCursor ? "opacity-100" : "opacity-0"
+            }`}
+          >
+            _
+          </span>
+        </div>
+      </div>
 
-        {bootMessages.length > 0 &&
-          currentIndex >= bootMessages.length / 2 &&
-          currentIndex < bootMessages.length && (
-            <div className="mt-4">
-              <div className="w-full bg-gray-700 h-2 rounded-full overflow-hidden">
-                <div
-                  className="bg-green-500 h-full transition-all duration-300 ease-linear"
-                  style={{
-                    width: `${(currentIndex / bootMessages.length) * 100}%`,
-                  }}
-                ></div>
-              </div>
-              <div className="text-xs mt-1 text-center">
-                Loading system...{" "}
-                {Math.floor((currentIndex / bootMessages.length) * 100)}%
-              </div>
-            </div>
-          )}
+      <div className="shrink-0 px-4 pb-4 pt-2">
+        <div className="w-full max-w-2xl mx-auto">
+          <div className="w-full bg-gray-700 h-2 overflow-hidden">
+            <div
+              className="bg-green-500 h-full transition-all duration-300 ease-linear"
+              style={{ width: `${progress}%` }}
+            />
+          </div>
+          <div className="text-xs mt-1 text-center">
+            {isBooting ? "Loading system..." : "Starting 98.portfolio..."}{" "}
+            {Math.floor(progress)}%
+          </div>
+        </div>
       </div>
     </motion.div>
   );

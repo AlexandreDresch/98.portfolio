@@ -105,13 +105,13 @@ export default function BootAnimation({ onComplete }: BootAnimationProps) {
 
   return (
     <motion.div
-      className="fixed inset-0 bg-black crt font-mono z-50 flex flex-col items-center justify-center"
+      className="fixed inset-0 bg-black crt font-mono z-50 flex flex-col items-center px-4 pt-[max(2rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] overflow-hidden"
       initial={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.5 }}
     >
       <motion.div
-        className="mb-10 flex justify-center w-full"
+        className="shrink-0 mb-6 flex justify-center w-full"
         animate={{ rotateY: 360 }}
         transition={{
           duration: 2,
@@ -119,8 +119,8 @@ export default function BootAnimation({ onComplete }: BootAnimationProps) {
           ease: "linear",
         }}
       >
-        <pre className="text-white text-center">
-          {` 
+        <pre className="text-white text-center text-[10px] leading-tight sm:text-xs">
+          {`
  █████╗  █████╗ 
 ██╔══██╗██╔══██╗
 ╚██████║╚█████╔╝
@@ -131,24 +131,34 @@ export default function BootAnimation({ onComplete }: BootAnimationProps) {
         </pre>
       </motion.div>
 
-      <div className="w-3/4 max-w-xl text-green-500 text-sm mb-6">
-        {bootMessages.slice(0, currentIndex).map((msg, i) => (
-          <div
-            key={i}
-            className={
-              msg.includes("ERROR")
-                ? "text-red-500"
-                : msg.includes("WARNING")
-                ? "text-yellow-400"
-                : ""
-            }
-          >
-            {msg}
-          </div>
-        ))}
+      <div
+        className="relative flex-1 min-h-0 w-full max-w-xl overflow-hidden mb-6"
+        style={{
+          maskImage:
+            "linear-gradient(to bottom, transparent 0%, black 25%, black 100%)",
+          WebkitMaskImage:
+            "linear-gradient(to bottom, transparent 0%, black 25%, black 100%)",
+        }}
+      >
+        <div className="absolute inset-x-0 bottom-0 flex flex-col text-green-500 text-xs sm:text-sm leading-relaxed">
+          {bootMessages.slice(0, currentIndex).map((msg, i) => (
+            <div
+              key={i}
+              className={`break-words ${
+                msg.includes("ERROR")
+                  ? "text-red-500"
+                  : msg.includes("WARNING")
+                  ? "text-yellow-400"
+                  : ""
+              }`}
+            >
+              {msg}
+            </div>
+          ))}
+        </div>
       </div>
 
-      <div className="w-64 mb-6">
+      <div className="shrink-0 w-64 max-w-full mb-4">
         <div className="bg-gray-700 h-4 border border-gray-600 overflow-hidden">
           <motion.div
             className="h-full bg-green-500"
@@ -162,7 +172,7 @@ export default function BootAnimation({ onComplete }: BootAnimationProps) {
       </div>
 
       <motion.p
-        className={`text-xs absolute bottom-8 ${footerColor}`}
+        className={`shrink-0 text-xs text-center min-h-[1rem] ${footerColor}`}
         variants={isRare || hasError ? glitchVariant : undefined}
         animate={isRare || hasError ? "animate" : undefined}
       >
