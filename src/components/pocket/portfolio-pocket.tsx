@@ -12,6 +12,8 @@ import ClockWidget from "./clock-widget";
 import StatusBar from "./status-bar";
 import PocketProjectsFolder from "./pocket-projects-folder";
 import PocketCamera from "./pocket-camera";
+import PocketMaps from "./pocket-maps";
+import Image from "next/image";
 
 type AppSize = "small" | "large";
 
@@ -37,50 +39,50 @@ interface AppTileProps {
 }
 
 const apps: AppDefinition[] = [
-  { name: "Phone", icon: "☎️", size: "small" },
+  { name: "Phone", icon: "/icons/phone.png", size: "small" },
   { name: "Camera", icon: "/icons/camera-1.png", size: "small" },
-  { name: "Calendar", icon: "🗓️", size: "large" },
+  { name: "Calendar", icon: "/calendar-3.png", size: "large" },
   {
     name: "Microsoft 365",
     label: "Microsoft 365 (O...",
-    icon: "🧩",
+    icon: "/icons/office365.png",
     size: "large",
   },
-  { name: "Projects", icon: "/icons/folder.png", size: "small" },
-  { name: "Tools", icon: "🗂️", size: "small" },
+  { name: "Projects", icon: "/folder.png", size: "small" },
+  { name: "Tools", icon: "/icons/tools.png", size: "small" },
   {
     name: "Internet",
-    icon: "e",
+    icon: "/icons/internet-explorer.png",
     size: "large",
     type: "internet",
   },
   {
     name: "Gallery",
-    icon: "🏞️",
+    icon: "/icons/kodak-image.png",
     size: "large",
     type: "gallery",
   },
-  { name: "Play Store", icon: "▶️", size: "large" },
+  { name: "Play Store", icon: "/icons/play-store.png", size: "large" },
   {
     name: "OneDrive",
-    icon: "☁",
+    icon: "/icons/onedrive.png",
     size: "large",
     type: "onedrive",
   },
-  { name: "Maps", icon: "🌐", size: "large", type: "maps" },
+  { name: "Maps", icon: "/icons/world.png", size: "large", type: "maps" },
   {
     name: "Preferences",
-    icon: "⚙️",
+    icon: "/icons/settings.png",
     size: "large",
     type: "preferences",
   },
 ];
 
 const miniApps: MiniAppDefinition[] = [
-  { name: "Word", icon: "📝" },
-  { name: "Calendar notes", icon: "📆" },
-  { name: "PowerPoint", icon: "📊" },
-  { name: "Excel", icon: "📈" },
+  { name: "Notepad", icon: "/icons/notepad.png" },
+  { name: "GitHub", icon: "/github.svg" },
+  { name: "Games", icon: "/icons/joystick-3.png" },
+  { name: "LinkedIn", icon: "/icons/linkedin.png" },
 ];
 
 const descriptions: Record<string, string> = {
@@ -133,14 +135,11 @@ function AppTile({ app, onOpen, animationRef }: AppTileProps) {
   const isSmall = app.size === "small";
 
   const iconClasses: Record<AppType, string> = {
-    internet:
-      "font-sans text-[clamp(56px,13vw,105px)] font-bold " +
-      "tracking-[-8px] text-[#0877d1] " +
-      "[text-shadow:3px_3px_#f4d52c,-1px_-1px_#a7dcff]",
+    internet: "",
     gallery: "border-[5px] border-[#652a7b] bg-[#eee] p-1",
     onedrive: "opacity-50 grayscale blur-[1.5px]",
     maps: "saturate-150",
-    preferences: "text-[clamp(39px,7vw,64px)]",
+    preferences: "",
   };
 
   const iconClass = app.type ? iconClasses[app.type] : "";
@@ -163,14 +162,20 @@ function AppTile({ app, onOpen, animationRef }: AppTileProps) {
     >
       <span
         className={[
-          "my-auto leading-none [filter:drop-shadow(1px_1px_0_#444)]",
+          "my-auto flex items-center justify-center leading-none [filter:drop-shadow(1px_1px_0_#444)]",
           isSmall
-            ? "text-[clamp(25px,5.8vw,49px)]"
-            : "text-[clamp(32px,7vw,64px)]",
+            ? "size-[clamp(28px,6vw,48px)]"
+            : "size-[clamp(44px,9vw,80px)]",
           iconClass,
         ].join(" ")}
       >
-        {app.icon}
+        <Image
+          src={app.icon}
+          alt={app.name}
+          width={isSmall ? 48 : 80}
+          height={isSmall ? 48 : 80}
+          className="size-full object-contain [image-rendering:pixelated]"
+        />
       </span>
 
       {!isSmall && (
@@ -201,8 +206,14 @@ function OfficeTile({
       whileTap={{ scale: 0.96 }}
       className={`${tileBase} p-1`}
     >
-      <span className="my-auto text-[clamp(25px,5.2vw,44px)] leading-none">
-        {app.icon}
+      <span className="my-auto flex size-[clamp(24px,5vw,40px)] items-center justify-center leading-none">
+        <Image
+          src={app.icon}
+          width={40}
+          height={40}
+          alt={app.name}
+          className="size-full object-contain [image-rendering:pixelated]"
+        />
       </span>
     </motion.button>
   );
@@ -210,19 +221,16 @@ function OfficeTile({
 
 export default function PortfolioPocket() {
   const [activeApp, setActiveApp] = useState<string | null>(null);
-  const [showAllApps, setShowAllApps] = useState(false);
 
   const gridRef = useRef<HTMLElement | null>(null);
   const tileRefs = useRef<Array<HTMLButtonElement | null>>([]);
 
   const openApp = useCallback((name: string): void => {
     setActiveApp(name);
-    setShowAllApps(false);
   }, []);
 
   const goHome = useCallback((): void => {
     setActiveApp(null);
-    setShowAllApps(false);
   }, []);
 
   const setTileRef = useCallback(
@@ -351,7 +359,12 @@ export default function PortfolioPocket() {
           whileTap={{ scale: 0.85 }}
           className="grid h-[32px] min-w-[70px] place-items-center text-[34px]"
         >
-          ▣
+          <Image
+            src="/icons/console-prompt.png"
+            width={30}
+            height={30}
+            alt="Terminal"
+          />
         </motion.button>
 
         <motion.button
@@ -361,7 +374,7 @@ export default function PortfolioPocket() {
           whileTap={{ scale: 0.85 }}
           className="grid h-[32px] min-w-[70px] place-items-center text-[37px]"
         >
-          🏠
+          <Image src="/windows.png" width={30} height={30} alt="Home" />
         </motion.button>
 
         <motion.button
@@ -369,12 +382,11 @@ export default function PortfolioPocket() {
           aria-label="Back"
           onClick={() => {
             if (activeApp) setActiveApp(null);
-            else setShowAllApps(false);
           }}
           whileTap={{ x: -4 }}
           className="grid h-[32px] min-w-[70px] place-items-center text-[34px] text-[#31baf1]"
         >
-          ⬅
+          <Image src="/icons/back.svg" width={30} height={30} alt="Back" />
         </motion.button>
       </nav>
 
@@ -388,7 +400,9 @@ export default function PortfolioPocket() {
             onClick={() => setActiveApp(null)}
             className="absolute inset-[73px_10px_110px] z-10 flex items-center justify-center p-[10px]"
           >
-            {activeApp === "Projects" || activeApp === "Camera" ? (
+            {activeApp === "Projects" ||
+            activeApp === "Camera" ||
+            activeApp === "Maps" ? (
               <motion.div
                 variants={windowVariants}
                 initial="hidden"
@@ -396,10 +410,14 @@ export default function PortfolioPocket() {
                 exit="exit"
                 className="flex size-full items-center justify-center"
               >
-                {activeApp === "Projects" ? (
+                {activeApp === "Projects" && (
                   <PocketProjectsFolder onClose={() => setActiveApp(null)} />
-                ) : (
+                )}
+                {activeApp === "Camera" && (
                   <PocketCamera onClose={() => setActiveApp(null)} />
+                )}
+                {activeApp === "Maps" && (
+                  <PocketMaps onClose={() => setActiveApp(null)} />
                 )}
               </motion.div>
             ) : (
