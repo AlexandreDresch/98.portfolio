@@ -13,6 +13,8 @@ import StatusBar from "./status-bar";
 import PocketProjectsFolder from "./pocket-projects-folder";
 import PocketCamera from "./pocket-camera";
 import PocketMaps from "./pocket-maps";
+import PocketPhone from "./pocket-phone";
+import PocketTips, { TipsTile } from "./pocket-tips";
 import Image from "next/image";
 
 type AppSize = "small" | "large";
@@ -101,7 +103,6 @@ const descriptions: Record<string, string> = {
   PowerPoint: "Presentation1 — Microsoft PowerPoint",
   Excel: "Book1 — Microsoft Excel",
   Preferences: "Display Properties · Settings · Personalization",
-  Tips: "Touch your monitor. It is warm, like flesh. But it is not flesh. Not yet.",
   "MS-DOS Prompt": "C:\\WINDOWS> _",
 };
 
@@ -221,6 +222,7 @@ function OfficeTile({
 
 export default function PortfolioPocket() {
   const [activeApp, setActiveApp] = useState<string | null>(null);
+  const [tipIndex, setTipIndex] = useState(0);
 
   const gridRef = useRef<HTMLElement | null>(null);
   const tileRefs = useRef<Array<HTMLButtonElement | null>>([]);
@@ -323,31 +325,14 @@ export default function PortfolioPocket() {
             animationRef={setTileRef(15)}
           />
 
-          <motion.button
-            ref={setTileRef(16)}
-            type="button"
-            onClick={() => openApp("Tips")}
-            whileHover={{ filter: "brightness(1.035)" }}
-            whileTap={{ scale: 0.99 }}
-            className={`${tileBase} col-span-8 row-span-2 items-stretch justify-start bg-[#f7f6d9] px-4 pb-[9px] pt-[18px] max-[380px]:p-[10px]`}
-          >
-            <div className="mb-[18px] flex items-center gap-[14px] text-[clamp(14px,2.7vw,23px)] max-[380px]:mb-[10px]">
-              <span className="text-[clamp(25px,5vw,39px)]">💡</span>
-              <span>Did you know...</span>
-            </div>
-
-            <p className="pl-[clamp(38px,8vw,82px)] text-[clamp(12px,2.6vw,22px)] leading-[1.12]">
-              Touch your monitor. It is warm, like flesh.
-              <br />
-              But it is not flesh.
-              <br />
-              Not yet.
-            </p>
-
-            <span className="mt-auto block w-full text-[clamp(12px,2.8vw,23px)] leading-[1.15]">
-              Tips
-            </span>
-          </motion.button>
+          <TipsTile
+            index={tipIndex}
+            onChange={setTipIndex}
+            onOpen={() => openApp("Tips")}
+            paused={activeApp !== null}
+            className={tileBase}
+            animationRef={setTileRef(16)}
+          />
         </section>
       </div>
 
@@ -402,7 +387,9 @@ export default function PortfolioPocket() {
           >
             {activeApp === "Projects" ||
             activeApp === "Camera" ||
-            activeApp === "Maps" ? (
+            activeApp === "Maps" ||
+            activeApp === "Phone" ||
+            activeApp === "Tips" ? (
               <motion.div
                 variants={windowVariants}
                 initial="hidden"
@@ -418,6 +405,16 @@ export default function PortfolioPocket() {
                 )}
                 {activeApp === "Maps" && (
                   <PocketMaps onClose={() => setActiveApp(null)} />
+                )}
+                {activeApp === "Phone" && (
+                  <PocketPhone onClose={() => setActiveApp(null)} />
+                )}
+                {activeApp === "Tips" && (
+                  <PocketTips
+                    index={tipIndex}
+                    onChange={setTipIndex}
+                    onClose={() => setActiveApp(null)}
+                  />
                 )}
               </motion.div>
             ) : (
