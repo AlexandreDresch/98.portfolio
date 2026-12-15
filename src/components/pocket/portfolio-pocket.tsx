@@ -15,6 +15,7 @@ import PocketCamera from "./pocket-camera";
 import PocketMaps from "./pocket-maps";
 import PocketPhone from "./pocket-phone";
 import PocketTips, { TipsTile } from "./pocket-tips";
+import PocketGallery from "./pocket-gallery";
 import Image from "next/image";
 
 type AppSize = "small" | "large";
@@ -94,7 +95,6 @@ const descriptions: Record<string, string> = {
   "Microsoft 365": "Office productivity, with a familiar desktop.",
   Tools: "A collection of useful system tools.",
   Internet: "The information superhighway awaits.",
-  Gallery: "Images, memories, and questionable wallpapers.",
   "Play Store": "More software than 37 floppy disks can hold.",
   OneDrive: "Your files are in the cloud. Do not shake the monitor.",
   Maps: "You are here. Probably.",
@@ -389,7 +389,8 @@ export default function PortfolioPocket() {
             activeApp === "Camera" ||
             activeApp === "Maps" ||
             activeApp === "Phone" ||
-            activeApp === "Tips" ? (
+            activeApp === "Tips" ||
+            activeApp === "Gallery" ? (
               <motion.div
                 variants={windowVariants}
                 initial="hidden"
@@ -408,6 +409,9 @@ export default function PortfolioPocket() {
                 )}
                 {activeApp === "Phone" && (
                   <PocketPhone onClose={() => setActiveApp(null)} />
+                )}
+                {activeApp === "Gallery" && (
+                  <PocketGallery onClose={() => setActiveApp(null)} />
                 )}
                 {activeApp === "Tips" && (
                   <PocketTips
