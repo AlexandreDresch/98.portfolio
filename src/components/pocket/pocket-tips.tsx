@@ -95,7 +95,7 @@ export function TipsTile({
       whileTap={{ scale: 0.99 }}
       className={`${className} col-span-8 row-span-2 items-stretch justify-start bg-[#f7f6d9] px-4 pb-[9px] pt-[18px] max-[380px]:p-[10px]`}
     >
-      <div className="mb-[10px] flex items-center gap-[14px] text-[clamp(14px,2.7vw,23px)] max-[380px]:mb-[10px]">
+      <div className="mb-[4px] flex items-center gap-[14px] text-[clamp(14px,2.7vw,23px)]">
         <Image
           width={32}
           height={32}
