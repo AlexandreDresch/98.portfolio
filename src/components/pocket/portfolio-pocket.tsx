@@ -5,7 +5,7 @@ import {
   useState,
   type RefCallback,
 } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import type { Variants } from "framer-motion";
 import gsap from "gsap";
 import ClockWidget from "./clock-widget";
@@ -14,7 +14,7 @@ import PocketProjectsFolder from "./pocket-projects-folder";
 import PocketCamera from "./pocket-camera";
 import PocketMaps from "./pocket-maps";
 import PocketPhone from "./pocket-phone";
-import PocketTips, { TipsTile } from "./pocket-tips";
+import { TipsTile } from "./pocket-tips";
 import PocketGallery from "./pocket-gallery";
 import Image from "next/image";
 
@@ -28,6 +28,7 @@ interface AppDefinition {
   size?: AppSize;
   label?: string;
   type?: AppType;
+  highlight?: boolean;
 }
 
 interface MiniAppDefinition {
@@ -51,7 +52,7 @@ const apps: AppDefinition[] = [
     icon: "/icons/office365.png",
     size: "large",
   },
-  { name: "Projects", icon: "/folder.png", size: "small" },
+  { name: "Projects", icon: "/folder.png", size: "small", highlight: true },
   { name: "Tools", icon: "/icons/tools.png", size: "small" },
   {
     name: "Internet",
@@ -132,6 +133,32 @@ const windowVariants: Variants = {
   },
 };
 
+function TileHighlight() {
+  const reduceMotion = useReducedMotion();
+
+  return (
+    <svg
+      aria-hidden
+      className="pointer-events-none absolute inset-[4px] z-[1] h-[calc(100%-8px)] w-[calc(100%-8px)] overflow-visible"
+    >
+      <motion.rect
+        x="0"
+        y="0"
+        width="100%"
+        height="100%"
+        pathLength={100}
+        fill="none"
+        stroke="#000080"
+        strokeWidth={3}
+        strokeDasharray="22 28"
+        initial={{ strokeDashoffset: 0 }}
+        animate={reduceMotion ? undefined : { strokeDashoffset: -100 }}
+        transition={{ duration: 2.4, ease: "linear", repeat: Infinity }}
+      />
+    </svg>
+  );
+}
+
 function AppTile({ app, onOpen, animationRef }: AppTileProps) {
   const isSmall = app.size === "small";
 
@@ -161,6 +188,8 @@ function AppTile({ app, onOpen, animationRef }: AppTileProps) {
         isSmall ? "col-span-2 row-span-1" : "col-span-4 row-span-2"
       }`}
     >
+      {app.highlight && <TileHighlight />}
+
       <span
         className={[
           "my-auto flex items-center justify-center leading-none [filter:drop-shadow(1px_1px_0_#444)]",
@@ -328,7 +357,6 @@ export default function PortfolioPocket() {
           <TipsTile
             index={tipIndex}
             onChange={setTipIndex}
-            onOpen={() => openApp("Tips")}
             paused={activeApp !== null}
             className={tileBase}
             animationRef={setTileRef(16)}
@@ -389,7 +417,6 @@ export default function PortfolioPocket() {
             activeApp === "Camera" ||
             activeApp === "Maps" ||
             activeApp === "Phone" ||
-            activeApp === "Tips" ||
             activeApp === "Gallery" ? (
               <motion.div
                 variants={windowVariants}
@@ -412,13 +439,6 @@ export default function PortfolioPocket() {
                 )}
                 {activeApp === "Gallery" && (
                   <PocketGallery onClose={() => setActiveApp(null)} />
-                )}
-                {activeApp === "Tips" && (
-                  <PocketTips
-                    index={tipIndex}
-                    onChange={setTipIndex}
-                    onClose={() => setActiveApp(null)}
-                  />
                 )}
               </motion.div>
             ) : (
