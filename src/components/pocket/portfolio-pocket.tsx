@@ -16,6 +16,7 @@ import PocketMaps from "./pocket-maps";
 import PocketPhone from "./pocket-phone";
 import { TipsTile } from "./pocket-tips";
 import PocketGallery from "./pocket-gallery";
+import GamesFolder from "./games/games-folder";
 import Image from "next/image";
 
 type AppSize = "small" | "large";
@@ -417,7 +418,8 @@ export default function PortfolioPocket() {
             activeApp === "Camera" ||
             activeApp === "Maps" ||
             activeApp === "Phone" ||
-            activeApp === "Gallery" ? (
+            activeApp === "Gallery" ||
+            activeApp === "Games" ? (
               <motion.div
                 variants={windowVariants}
                 initial="hidden"
@@ -439,6 +441,9 @@ export default function PortfolioPocket() {
                 )}
                 {activeApp === "Gallery" && (
                   <PocketGallery onClose={() => setActiveApp(null)} />
+                )}
+                {activeApp === "Games" && (
+                  <GamesFolder onClose={() => setActiveApp(null)} />
                 )}
               </motion.div>
             ) : (
